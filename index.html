@@ -7,146 +7,94 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #f8f6f2; 
-            --envelope-base: #dcd4c3; 
-            --envelope-flap: #c9c0ae;
-            --card-bg: #ffffff; 
-            --accent-gold: #b5a46d; 
-            --btn-olive: #a3a14f;
-            --old-card-bg: #e5ddd0; 
-            --rust: #a65133;
+            --bg-color: #f8f6f2; --envelope-base: #dcd4c3; --envelope-flap: #c9c0ae;
+            --card-bg: #ffffff; --accent-gold: #b5a46d; --btn-olive: #a3a14f;
+            --old-card-bg: #e5ddd0; --rust: #a65133;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-
         body { 
-            height: 100vh; 
-            background-color: var(--bg-color); 
-            font-family: 'Montserrat', sans-serif; 
-            overflow: hidden; 
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            perspective: 2500px; 
+            height: 100vh; background-color: var(--bg-color); 
+            font-family: 'Montserrat', sans-serif; overflow: hidden; 
+            display: flex; justify-content: center; align-items: center; 
+            perspective: 2000px;
         }
 
-        /* --- PAGE 1: Screenshot matching design --- */
+        /* --- PAGE 1: Screenshot Content --- */
         #page1 { 
-            background-color: var(--old-card-bg); 
-            width: 100%; 
-            height: 100vh;
-            max-width: 650px; 
-            padding: 40px; 
-            text-align: center; 
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            border: 1px solid #c5bba8;
-            transition: opacity 0.6s ease; 
+            background-color: var(--old-card-bg); width: 100%; height: 100vh;
+            max-width: 650px; padding: 40px; text-align: center; 
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            border: 1px solid #c5bba8; transition: opacity 0.6s ease; 
         }
-
-        #page1 h1 { 
-            font-family: 'Playfair Display', serif; 
-            font-size: 2.2rem; 
-            color: #333c4e; 
-            margin-bottom: 20px; 
-            font-weight: 400;
-        }
-
-        .for-text { font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 20px; font-weight: 600; }
-        .dot { font-size: 2rem; margin-bottom: 20px; color: #2c3e50; }
-        .description { font-style: italic; font-size: 0.95rem; line-height: 1.6; color: #444; }
-
+        #page1 h1 { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: #2c3e50; margin-bottom: 20px; font-weight: 400; letter-spacing: 2px; }
+        .for-text { font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 20px; font-weight: 600; text-transform: uppercase; }
+        .description { font-style: italic; font-size: 1rem; line-height: 1.6; color: #444; max-width: 80%; }
+        
         .view-button { 
-            display: inline-block; 
-            background-color: var(--rust); 
-            color: #ffffff; 
-            padding: 18px 45px; 
-            font-size: 0.85rem; 
-            letter-spacing: 3px; 
-            font-weight: 600; 
-            text-transform: uppercase; 
-            cursor: pointer; 
-            border: none; 
-            margin: 40px 0;
-            transition: 0.3s;
+            background-color: var(--rust); color: #ffffff; padding: 18px 45px; 
+            font-size: 0.85rem; letter-spacing: 3px; font-weight: 600; 
+            text-transform: uppercase; cursor: pointer; border: none; margin: 40px 0;
         }
 
-        .date-p1 { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: #2c3e50; margin-bottom: 5px; }
-        .time-p1 { font-size: 1.1rem; color: #555; margin-bottom: 15px; }
+        .date-p1 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: #2c3e50; margin-bottom: 5px; }
+        .time-p1 { font-size: 1.1rem; color: #555; margin-bottom: 15px; letter-spacing: 1px; }
         .calendar-p1 { color: var(--rust); text-decoration: underline; font-size: 0.9rem; cursor: pointer; margin-bottom: 30px; display: block; }
 
-        /* --- PAGE 2: Envelope & Card --- */
+        /* --- PAGE 2 & ENVELOPE --- */
         #page2 { display: none; position: relative; width: 450px; height: 320px; justify-content: center; align-items: center; }
-        
-        .envelope { 
-            position: absolute; width: 450px; height: 320px; 
-            background-color: var(--envelope-base); z-index: 10; 
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
-        }
-        .animate-envelope { animation: slideLeft 1.2s forwards 2.2s; }
-        
+        .envelope { position: absolute; width: 450px; height: 320px; background-color: var(--envelope-base); z-index: 10; box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
         .envelope::before { 
             content: ""; position: absolute; top: 0; z-index: 50; 
             border-top: 165px solid var(--envelope-flap); 
-            border-left: 225px solid transparent; 
-            border-right: 225px solid transparent; 
+            border-left: 225px solid transparent; border-right: 225px solid transparent; 
             transform-origin: top; 
         }
+
         .animate-flap::before { animation: openFlap 1s forwards 0.8s; }
-
         @keyframes openFlap { 100% { transform: rotateX(180deg); z-index: 0; } }
-        @keyframes slideLeft { 100% { transform: translateX(-320px); } }
 
-        /* Card Design from Image 2 */
+        /* Envelope Slide Logic */
+        .animate-envelope { animation: slideEnv 1.2s forwards 2.2s; }
+        @keyframes slideEnv { 100% { transform: translateX(-320px); } }
+
+        /* --- THE CARD --- */
         .card { 
-            position: absolute; width: 420px; height: 600px; 
-            background: white; padding: 30px; text-align: center; 
-            opacity: 0; z-index: 5; border: 1px solid #eee;
+            position: absolute; width: 420px; height: 620px; background: white; 
+            padding: 20px; text-align: center; opacity: 0; z-index: 5; border: 1px solid #eee;
         }
-        .animate-card { animation: riseAndSlideRight 2.2s forwards 2s; }
+        .animate-card { animation: riseAndSlide 2.2s forwards 2s; }
 
-        @keyframes riseAndSlideRight { 
+        @keyframes riseAndSlide { 
             0% { opacity: 0; transform: translateY(0); }
             40% { opacity: 1; z-index: 100; transform: translateY(-420px); }
-            100% { opacity: 1; z-index: 100; transform: translateY(-50px) translateX(300px) rotateY(-18deg); box-shadow: 20px 20px 50px rgba(0,0,0,0.1); }
+            100% { opacity: 1; z-index: 100; transform: translateY(-50px) translateX(320px) rotateY(-15deg); box-shadow: 20px 20px 50px rgba(0,0,0,0.1); }
         }
 
-        .floral-header { 
-            width: 100%; height: 100px; 
-            background-image: url('https://i.ibb.co/6R0D6Gz/floral-header.png'); 
-            background-size: contain; background-repeat: no-repeat; margin-bottom: 10px;
-        }
-
-        .card h2 { font-family: 'Playfair Display'; font-size: 1.4rem; color: #333; margin: 10px 0; letter-spacing: 1px; }
-        .card-sub { font-style: italic; font-size: 0.75rem; color: #666; margin-bottom: 15px; line-height: 1.4; }
-        .card-for { color: var(--accent-gold); font-size: 1.5rem; font-family: 'Playfair Display'; margin: 15px 0; font-weight: 700; text-transform: uppercase; }
-        .vml-logo-card { font-family: 'Playfair Display'; font-size: 3.5rem; color: #d9a07e; font-weight: 700; display: block; line-height: 1; margin: 5px 0; }
+        .vml-logo-card { font-family: 'Playfair Display'; font-size: 3.5rem; color: #d9a07e; font-weight: 700; display: block; margin: 5px 0; }
 
         .btn-group { display: flex; gap: 10px; margin-top: 25px; padding: 0 10px; }
-        .btn { 
-            flex: 1; padding: 14px; border-radius: 40px; 
-            font-size: 0.65rem; font-weight: 600; text-transform: uppercase; 
-            border: 1.5px solid var(--btn-olive); cursor: pointer; transition: 0.3s;
-        }
+        .btn { flex: 1; padding: 14px; border-radius: 40px; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; border: 1.5px solid var(--btn-olive); cursor: pointer; transition: 0.3s; }
         .btn-yes { background: var(--btn-olive); color: white; }
         .btn-no { color: var(--btn-olive); background: transparent; }
 
-        /* RSVP Overlay Form */
-        #rsvpOverlay { 
-            display: none; position: fixed; top: 0; left: 0; 
-            width: 100%; height: 100%; background: rgba(0,0,0,0.75); 
-            z-index: 200; justify-content: center; align-items: center; 
+        /* --- MOBILE RESPONSIVE ADAPTATION --- */
+        @media (max-width: 850px) {
+            #page2 { transform: scale(0.65); }
+            @keyframes slideEnv { 100% { transform: translateY(240px); opacity: 0.6; } }
+            @keyframes riseAndSlide { 
+                0% { opacity: 0; transform: translateY(0); }
+                40% { opacity: 1; z-index: 100; transform: translateY(-460px); }
+                100% { opacity: 1; z-index: 100; transform: translateY(-60px) rotateY(0deg); }
+            }
+            .card { width: 95vw; max-width: 380px; }
+            .btn-group { flex-direction: column; }
         }
-        .form-box { background: white; padding: 35px; border-radius: 15px; width: 90%; max-width: 380px; text-align: center; }
-        .form-box input { width: 100%; padding: 12px; margin: 12px 0; border: 1px solid #ddd; border-radius: 8px; outline: none; font-family: 'Montserrat'; }
+
+        #rsvpOverlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 200; justify-content: center; align-items: center; }
+        .form-box { background: white; padding: 30px; border-radius: 15px; width: 85%; max-width: 350px; text-align: center; }
+        .form-box input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; font-family: 'Montserrat'; }
         .submit-btn { background: var(--btn-olive); color: white; border: none; padding: 14px; border-radius: 8px; cursor: pointer; font-weight: 600; width: 100%; margin-top: 10px; }
-
-        .footer-links-card { margin-top: 20px; display: flex; justify-content: center; gap: 15px; }
-        .footer-links-card a { color: var(--accent-gold); text-decoration: none; font-size: 0.8rem; cursor: pointer; }
-
-        @media (max-width: 850px) { #page2 { transform: scale(0.55); } #page1 { padding: 40px 20px; } }
     </style>
 </head>
 <body>
@@ -154,20 +102,16 @@
     <div id="page1">
         <h1>SUMMER SOLSTICE PARTY</h1>
         <p class="for-text">FOR: FATIMA ZULFIQAR</p>
-        <p class="dot">•</p>
-        <p class="description">Join us on our office rooftop as we celebrate the Summer Solstice together.</p>
-        <p style="font-style: italic; margin-bottom: 20px; color: #444;">We hope to see you there!</p>
+        <p style="font-size: 1.5rem; margin-bottom: 15px;">•</p>
+        <p class="description">Join us on our office rooftop as we celebrate the Summer Solstice together. <br> We hope to see you there!</p>
         
         <button class="view-button" onclick="showCard()">VIEW THE CARD</button>
         
         <p class="date-p1">Thursday, June 18</p>
         <p class="time-p1">4:00PM - 7:00PM MDT</p>
+        <a class="calendar-p1" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Summer+Solstice+Party&dates=20260618T160000Z/20260618T190000Z" target="_blank">Add to calendar</a>
         
-        <a class="calendar-p1" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Summer+Solstice+Party&dates=20260618T160000Z/20260618T190000Z&location=1030+2424+4+ST+SW,+Calgary" target="_blank">
-            Add to calendar
-        </a>
-        
-        <p class="dot">•</p>
+        <p style="font-size: 1.5rem; margin: 15px 0;">•</p>
         <p style="letter-spacing: 2px; font-size: 0.85rem; color: #444; text-transform: uppercase;">PETWIN SQUARE - VML OFFICE</p>
     </div>
 
@@ -178,21 +122,19 @@
         </div>
 
         <div class="card" id="finalCard">
-            <div class="floral-header"></div>
-            <h2>SUMMER SOLSTICE PARTY</h2>
-            <p class="card-sub">with appies, sips, and family law friends <br> on our office rooftop</p>
+            <h2 style="font-family: 'Playfair Display'; font-size: 1.5rem; margin-top: 20px;">SUMMER SOLSTICE PARTY</h2>
+            <p style="font-style: italic; font-size: 0.8rem; color: #666; margin-top: 10px;">with appies, sips, and family law friends on our office rooftop</p>
             
-            <div class="card-for">FOR: FATIMA ZULFIQAR</div>
+            <div style="color: var(--accent-gold); font-size: 1.5rem; font-family: 'Playfair Display'; margin: 25px 0; font-weight: 700; text-transform: uppercase;">FOR: FATIMA ZULFIQAR</div>
             
-            <p style="font-size: 0.65rem; font-weight: 600; color: #888; text-transform: uppercase;">Hosted By:</p>
-            <p style="font-size: 0.8rem; color: #555; margin-bottom: 5px;">VML FAMILY LAW</p>
+            <p style="font-size: 0.7rem; font-weight: 600; color: #888;">HOSTED BY: VML FAMILY LAW</p>
             <span class="vml-logo-card">VML</span>
             
-            <p style="font-family: 'Playfair Display'; font-weight: 700; font-size: 1.1rem; margin-top: 10px;">THURSDAY, JUNE 18</p>
-            <p style="font-size: 0.8rem; color: #555;">4:00 PM – 7:00 PM MDT</p>
+            <p style="font-family: 'Playfair Display'; font-weight: 700; margin-top: 15px;">THURSDAY, JUNE 18</p>
+            <p style="font-size: 0.8rem;">4:00 PM – 7:00 PM MDT</p>
             
-            <p style="font-size: 0.75rem; color: #666; margin-top: 10px; line-height: 1.4;">
-                PETWIN SQUARE - VML OFFICE <br> 1030 2424 4 ST SW <br> CALGARY, AB T2S
+            <p style="font-size: 0.7rem; color: #666; margin-top: 15px; line-height: 1.4;">
+                PETWIN SQUARE - VML OFFICE<br>1030 2424 4 ST SW<br>CALGARY, AB T2S
             </p>
 
             <div class="btn-group">
@@ -200,19 +142,19 @@
                 <button class="btn btn-no" onclick="openForm('No')">[ SORRY, I CAN'T MAKE IT ]</button>
             </div>
             
-            <div class="footer-links-card">
-                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Summer+Solstice+Party&dates=20260618T160000Z/20260618T190000Z" target="_blank">[ Add to calendar ]</a>
-                <a href="https://www.google.com/maps/search/?api=1&query=1030+2424+4+ST+SW,+Calgary,+AB+T2S" target="_blank">[ View map ]</a>
+            <div style="margin-top: 20px; font-size: 0.75rem;">
+                <a href="https://calendar.google.com" target="_blank" style="color: var(--accent-gold); text-decoration:none;">[ Add to calendar ]</a> &nbsp; 
+                <a href="http://maps.google.com" target="_blank" style="color: var(--accent-gold); text-decoration:none;">[ View map ]</a>
             </div>
         </div>
     </div>
 
     <div id="rsvpOverlay">
         <div class="form-box" id="formContent">
-            <h2 id="formTitle" style="font-family: 'Playfair Display'; margin-bottom: 10px;">RSVP</h2>
+            <h2 style="font-family: 'Playfair Display'; margin-bottom: 15px;">RSVP</h2>
             <input type="text" id="uName" placeholder="Your Full Name" required>
             <input type="email" id="uEmail" placeholder="Your Email Address" required>
-            <button class="submit-btn" onclick="sendData()">SUBMIT RSVP</button>
+            <button class="submit-btn" onclick="sendData()">SUBMIT RESPONSE</button>
             <p onclick="document.getElementById('rsvpOverlay').style.display='none'" style="margin-top: 15px; font-size: 0.7rem; color: #999; cursor: pointer;">[ Cancel ]</p>
         </div>
     </div>
@@ -221,30 +163,25 @@
         let currentResp = "";
 
         function showCard() {
-            document.getElementById('page1').style.opacity = '0';
+            document.getElementById('page1').style.display = 'none';
+            document.getElementById('page2').style.display = 'flex';
             setTimeout(() => {
-                document.getElementById('page1').style.display = 'none';
-                document.getElementById('page2').style.display = 'flex';
-                setTimeout(() => {
-                    document.getElementById('envBox').classList.add('animate-flap', 'animate-envelope');
-                    document.getElementById('finalCard').classList.add('animate-card');
-                }, 100);
-            }, 600);
+                document.getElementById('envBox').classList.add('animate-flap', 'animate-envelope');
+                document.getElementById('finalCard').classList.add('animate-card');
+            }, 100);
         }
 
         function openForm(val) {
             currentResp = val;
-            document.getElementById('formTitle').innerText = "Confirming: " + val;
             document.getElementById('rsvpOverlay').style.display = 'flex';
         }
 
         function sendData() {
             const name = document.getElementById('uName').value;
             const email = document.getElementById('uEmail').value;
-            // APNA GOOGLE SCRIPT URL YAHAN DALEIN
-            const scriptURL = 'https://script.google.com/macros/s/AKfycbwnfc-rJHmeireje_4wx3DPFh5SsLBmKPKenuv_-CCo11Tysv3THkV7GuN69h_RKhES/exec'; 
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbwIniSuzLdcydo1nebq1yeJekmzeCaWO7IeTNlzXmw3Z9CwEYxWfDS8NKTugzWX5JdB/exec'; // <--- YAHAN APNA URL DALEIN
 
-            if(!name || !email) { alert("Please enter your name and email."); return; }
+            if(!name || !email) { alert("Please fill both fields."); return; }
 
             const btn = document.querySelector('.submit-btn');
             btn.innerText = "Processing...";
@@ -259,17 +196,20 @@
                     <div style="padding: 20px;">
                         <h2 style="color: var(--btn-olive); font-family: 'Playfair Display';">Success!</h2>
                         <p style="margin-top: 10px;">Thank you for your response.</p>
+                        <p style="font-size: 0.7rem; color: #888; margin-top: 10px;">Refreshing page...</p>
                     </div>`;
+                
+                // 3 Seconds baad auto refresh
                 setTimeout(() => { 
-                    document.getElementById('rsvpOverlay').style.display = 'none';
-                    // Murad ko email bhi chali jaye gi
-                    window.location.href = `mailto:murad@rangerssecuritygroup.com?subject=RSVP ${currentResp}&body=Guest Name: ${name}%0AEmail: ${email}`;
-                }, 2500);
+                    window.location.reload(); 
+                }, 3000);
             }).catch(e => {
                 btn.innerText = "Error! Try Again";
                 btn.disabled = false;
             });
         }
+
+        
     </script>
 </body>
 </html>
